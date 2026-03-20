@@ -1,0 +1,63 @@
+defaults:
+  - default
+  - training/lr_scheduler: cosine_onecycle
+  - _self_
+
+main_temp: 300.0
+
+training:
+  lr: 5.e-6
+  batch_size: 2048
+  max_iter: 300_000
+
+  checkpoint_path: null
+
+  
+  training_mode:
+    mode_name: "adaptive_smoothing"
+
+    eps_ent: null
+    eps_tr: 0.1
+    
+    base_temp: 300.0
+    iterations_per_step: 3000 # the number of inner iterations to optimize the flow to the new temperature
+    n_samples_per_step: 500_000 # the number of samples in the dataset per outer iteration 
+    
+    temperature_schedule:
+      strategy: "geometric"
+      max_iter: ${training.max_iter}
+      initial_temperature: 1.0 # this default results in no extra temperature scaling of the target
+      start_tempering: 0.
+      one_after_ratio: 0.8
+    
+
+  max_grad_norm: 100.0
+  warmup_iters: 1000
+
+  energy_regularizer:
+    energy_high: 1.e+8
+    energy_max: 1.e+20
+
+  weight_decay: 1.e-5
+      
+
+evaluation:
+  eval_every: 20_000
+  eval_samples: 1_000_000
+
+  big_eval_every: 200_000
+  big_eval_samples: 10_000_000
+
+  NLL_every: 4000
+
+  overwrite_eval_NLL_Ts:
+    - 300.0
+  
+  overwrite_eval_sampling_T_pairs:
+    - [null,300.0]
+    - [null,1200.0]
+    - [300.0, null]
+
+checkpointing:
+  write_checkpoint_every: 200_000
+

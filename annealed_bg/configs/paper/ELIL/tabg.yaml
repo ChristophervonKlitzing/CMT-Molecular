@@ -1,0 +1,50 @@
+defaults:
+  - geometric_annealing
+  - system: ELIL
+  - _self_
+
+main_temp: 1200.0
+
+training:
+  lr: 5.e-6
+  batch_size: 2048
+  max_iter: 1_350_000
+
+  checkpoint_path: ???
+
+  training_mode:
+    temp_sampling:
+      temp_sampling_strategy: "sequence"
+
+      # Format for each sequence step:
+      # - (sampling_T, reweighting_T, [iterations_per_step], [reinit generator], [n_samples], [resample_to])
+      sequence: [[3000.0, 2573.09], [2573.09, 2573.09], [2573.09, 2206.93], [2206.93, 2206.93], [2206.93, 1892.88], [1892.88, 1892.88], [1892.88, 1623.52], [1623.52, 1623.52], [1623.52, 1392.49], [1392.49, 1392.49], [1392.49, 1194.33], [1194.33, 1194.33], [1194.33, 1024.37], [1024.37, 1024.37], [1024.37, 878.60], [878.60, 878.60], [878.60, 753.57], [753.57, 753.57], [753.57, 646.34], [646.34, 646.34], [646.34, 554.36], [554.36, 554.36], [554.36, 475.48], [475.48, 475.48], [475.48, 407.81], [407.81, 407.81], [407.81, 349.78], [349.78, 349.78], [349.78, 300.0, 45_000, False, 22_400_000, 22_400_000, 1.e-6], [300.0, 300.0, 45_000, False, 22_400_000, 22_400_000, 1.e-6]]
+      # Higher start temperature (3000K) -> more steps (15) with the same (or very similar) decay factor.
+
+
+      iterations_per_step: 45_000
+
+    buffer:
+      activate_buffer_after: -1
+      buffer_n_samples_per_T: 22_400_000  # = (#target-evals - #pretraining-evals) / #steps
+      clip_top_k_weights_fraction: 1.e-4
+
+      update_buffer_every: ${training.training_mode.temp_sampling.iterations_per_step} 
+      resample_to: 22_400_000
+
+evaluation:
+  eval_every: ${training.training_mode.temp_sampling.iterations_per_step}
+  eval_samples: 1_000_000
+
+  big_eval_every: ${training.max_iter}
+  big_eval_samples: 10_000_000
+  
+  NLL_every: ${training.training_mode.temp_sampling.iterations_per_step}
+
+  overwrite_eval_sampling_T_pairs:
+    - [null,300.0]
+    - [300.0,null]
+
+checkpointing:
+  write_checkpoint_every: ${training.max_iter}
+

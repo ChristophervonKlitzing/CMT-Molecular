@@ -1,0 +1,26 @@
+defaults:
+  - default_system
+  - energy_reg
+  - _self_
+
+name: "aldp"
+
+val_data:
+  "300.0": "./data/aldp/300K_test.npy"
+  "1200.0": "./data/aldp/300K_val.npy" # dummy data to make the eval work
+
+train_data:
+  "300.0": "./data/aldp/300K_train.npy"
+
+marginals_2D:
+  "TORSIONS":
+    - [4,11] # phi and psi
+marginals_2D_vmax: 11.0
+
+tica_path_and_selection: ["./input_files/aldp/tica.pkl", null]
+tica_vmax: 12.5
+
+default_checkpoint_paths:
+  "1200.0": null
+
+hydrogen_bond_length_constraints: False

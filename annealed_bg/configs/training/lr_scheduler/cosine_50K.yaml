@@ -1,0 +1,3 @@
+scheduler_type: "cosine"
+T_max: 50_000
+eta_min: 0.0

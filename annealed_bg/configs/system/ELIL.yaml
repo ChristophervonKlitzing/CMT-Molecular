@@ -1,0 +1,27 @@
+defaults:
+  - default_system
+  - energy_reg
+  - _self_
+
+name: "ELIL"
+
+val_data:
+  "300.0": "./data/ELIL/300K_test.npy"
+  "3000.0": "./data/ELIL/300K_val.npy" # dummy data to make the eval work
+
+train_data:
+  "300.0": "./data/ELIL/300K_train.npy"
+
+marginals_2D:
+  "TORSIONS":
+    - [2, 0]
+    - [5, 3]
+    - [8, 6]
+marginals_2D_vmax: 12.5
+tica_path_and_selection: ["./input_files/ELIL/tica.pkl", null]
+tica_vmax: 12.5
+
+default_checkpoint_paths: null
+
+additional_torsions_constrained_left: [29, 60, 32, 63, 44]
+additional_torsions_constrained_right: [46]

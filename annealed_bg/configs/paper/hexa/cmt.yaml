@@ -1,0 +1,28 @@
+defaults:
+  - adaptive_smoothing
+  - system: hexa
+  - _self_
+
+
+training:
+  lr: 5.e-5
+  batch_size: 2000
+  max_iter: 800_000
+
+  
+  training_mode:
+    eps_tr: 0.3
+    eps_ent: 1.4
+
+    iterations_per_step: 2000 # the number of inner iterations to optimize the flow to the new temperature
+    n_samples_per_step: 1_000_000 # the number of samples in the dataset per outer iteration 
+  
+
+evaluation:
+  big_eval_every: ${training.max_iter}
+  NLL_every: 10_000
+
+
+checkpointing:
+  write_checkpoint_every: ${training.max_iter}
+
