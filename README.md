@@ -1,4 +1,4 @@
-# Temperature-Annealed Boltzmann Generators
+# Learning Boltzmann Generators via Constrained Mass Transport
 
 This repository contains the code to reproduce the experiments of our paper
 [Learning Boltzmann Generators via Constrained Mass Transport](https://arxiv.org/abs/2510.18460)
